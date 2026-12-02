@@ -20,3 +20,7 @@ Offer consultation, package inquiries and product quotes. Until a verified backe
 
 ## Release gates
 Keep main unchanged until staging review. Verify mobile layout, keyboard navigation, links, forms, analytics consent, product specs, prices, privacy and accessibility. Never publish secrets or confidential supplier identities. Secure backend integrations and checkout are separate later work.
+
+## Product catalogue formatting standard
+
+Use quantity + product name + (dimensions, material specifications). Use the double-prime symbol (″) for inches and × only between dimensions, never between quantity and dimensions. Example: 2 Realtor post signs (24″ × 30″ each). Use explicit units for thickness and feet, e.g. 4 mm thick and 9 ft. Apply consistently to catalogues, package listings and quotations.

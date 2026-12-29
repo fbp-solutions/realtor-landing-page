@@ -1,0 +1,238 @@
+/* Fusion — soft luxury design refinement.
+   Shared across Business Hub, Print Portal and Realtor Hub.
+   All original content and application behaviour are retained. */
+:root {
+  --lux-gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --lux-space: clamp(3rem, 6vw, 6.75rem);
+  --lux-radius: 24px;
+  --lux-small-radius: 14px;
+  --lux-line: rgba(15,43,72,.12);
+  --lux-gold-line: rgba(197,160,89,.55);
+  --lux-shadow: 0 2px 5px rgba(7,23,40,.025), 0 16px 44px rgba(7,23,40,.065);
+  --lux-hover-shadow: 0 5px 12px rgba(7,23,40,.045), 0 23px 50px rgba(7,23,40,.10);
+  --lux-ease: cubic-bezier(.22,.61,.36,1);
+  --lux-transition: 300ms var(--lux-ease);
+}
+body.fusion-redesign { background: var(--paper); line-height: 1.72; }
+body.fusion-redesign .wrap,
+body.fusion-redesign header > .wrap,
+body.fusion-redesign .studio-subnav > .wrap,
+body.fusion-redesign .catalogue-nav > .wrap {
+  width: min(1320px, calc(100% - var(--lux-gutter) * 2));
+  margin-inline: auto;
+}
+.fusion-redesign :is(main, section, article, figure, form, .tile, .kit, .catalogue-card, .studio-grid > a) { min-width: 0; }
+.fusion-redesign :is(h1, h2, h3) { text-wrap: balance; }
+.fusion-redesign :is(p, li, dd, .catalogue-copy, .tile) { overflow-wrap: break-word; }
+.fusion-redesign :is(.section, .contact, .fusion-story, .planner, .studio-paths, .catalogue, .decision-example, .journey-steps, .f3-feature, .f3-reorder) {
+  padding-block: var(--lux-space);
+}
+.fusion-redesign :is(.section, .fusion-story, .catalogue, .studio-paths, .decision-example, .planner, .journey-steps, .f3-reorder) {
+  border-bottom: 1px solid rgba(15,43,72,.07);
+}
+.fusion-redesign .section { background: linear-gradient(160deg, #fff 0%, var(--paper) 100%); }
+.fusion-redesign .section:nth-of-type(even) { background: linear-gradient(160deg, var(--paper), #fff 90%); }
+.fusion-redesign :is(.catalogue, .studio-paths, .planner, .decision-example, .f3-reorder) {
+  background: radial-gradient(ellipse at 100% 0%, rgba(197,160,89,.08), transparent 65%), var(--paper);
+}
+.fusion-redesign :is(.section, .contact, .fusion-story, .planner, .studio-paths, .catalogue, .decision-example, .journey-steps, .f3-feature, .f3-reorder) h2 {
+  font-size: clamp(1.8rem, 3.35vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  margin-block: .45rem 1.35rem;
+}
+.fusion-redesign.corporate .section h2 { max-width: 28ch; font-size: clamp(1.8rem, 3.35vw, 3.35rem); }
+.fusion-redesign :is(.section, .fusion-story, .planner, .decision-example, .journey-steps, .f3-reorder) h3 {
+  font-weight: 600; letter-spacing: -.025em; line-height: 1.3;
+}
+.fusion-redesign :is(.kicker, .hero-edition) { letter-spacing: .12em; font-weight: 600; }
+.fusion-redesign :is(.section-intro, .fusion-story-intro, .catalogue-head) { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+
+/* A unified masthead, calmer subnavigation and predictable anchor positions. */
+body.fusion-redesign header {
+  background: rgba(7,23,40,.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding-block: 1rem;
+  border-bottom-color: rgba(197,160,89,.23);
+  box-shadow: 0 6px 28px rgba(7,23,40,.12);
+}
+body.fusion-redesign header .brand .mark { border-radius: 17px 5px 17px 5px; }
+body.fusion-redesign header nav { gap: clamp(.65rem, 1.4vw, 1.4rem); }
+body.fusion-redesign header nav a {
+  text-decoration: none; padding-block: .35rem;
+  transition: color var(--lux-transition), background-color var(--lux-transition);
+}
+body.fusion-redesign header nav a:is(:hover, [aria-current="page"]) { color: #e1c68f; text-decoration: none; }
+body.fusion-redesign header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .48em; text-decoration-thickness: 1px; }
+body.fusion-redesign header nav a:last-child { border-radius: 999px; padding: .65rem 1.05rem; }
+body.fusion-redesign header nav a:last-child:hover { background: rgba(197,160,89,.12); }
+.fusion-redesign .studio-subnav { background: #fff; border-color: var(--lux-line); }
+.fusion-redesign .studio-subnav > .wrap { padding-block: .65rem; }
+.fusion-redesign :is(.studio-subnav, .catalogue-nav) a { transition: color var(--lux-transition), background-color var(--lux-transition); }
+.fusion-redesign :is(.studio-subnav, .catalogue-nav) a:not(.studio-quote):hover { color: #795722; text-underline-offset: 4px; }
+.fusion-redesign .studio-subnav .studio-quote { border-radius: 999px; padding-inline: 1.35rem; }
+.fusion-redesign .studio-subnav .studio-quote:hover { background: var(--navy); text-decoration: none; }
+.fusion-redesign .catalogue-nav { background: var(--paper); border-bottom: 1px solid var(--lux-line); }
+.fusion-redesign .catalogue-nav .wrap { padding-block: .55rem; gap: .25rem clamp(.9rem, 2.2vw, 2rem); }
+.fusion-redesign .catalogue-nav a { font-weight: 500; padding: .55rem 0; }
+html:has(body.fusion-redesign) { scroll-padding-top: 112px; scroll-behavior: smooth; }
+body.fusion-redesign :is(main, section)[id] { scroll-margin-top: 12px; }
+
+/* A relaxed image-led hero instead of a rigid full-bleed split. */
+body.fusion-redesign .hero {
+  background: radial-gradient(ellipse at 85% 18%, #234660 0%, transparent 62%),
+              linear-gradient(135deg, var(--deep) 15%, var(--navy));
+  padding-block: clamp(3rem, 5.6vw, 6.2rem) !important;
+}
+body.fusion-redesign .hero > .wrap {
+  width: min(1320px, calc(100% - var(--lux-gutter) * 2));
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+body.fusion-redesign .hero > .wrap > div:first-child { padding: 0; }
+body.fusion-redesign .hero h1 {
+  font-size: clamp(2.35rem, 4.35vw, 4.7rem) !important;
+  line-height: 1.1;
+  letter-spacing: -.047em;
+  font-weight: 600;
+  max-width: 18ch;
+  margin-block: .6rem 1.4rem;
+}
+body.fusion-redesign .hero .hero-lead { line-height: 1.75; font-size: clamp(1rem, 1.25vw, 1.16rem); }
+body.fusion-redesign .hero .studio-secondary { font-size: .95rem; line-height: 1.75; }
+body.fusion-redesign .hero .actions { gap: .85rem; margin-top: 1.8rem; }
+body.fusion-redesign .hero-photo {
+  min-height: 0; width: 100%; overflow: hidden; position: relative;
+  border-radius: clamp(20px, 2.7vw, 36px);
+  border: 1px solid rgba(225,198,143,.45);
+  box-shadow: 0 26px 55px rgba(7,23,40,.35);
+  background: #17354f;
+}
+body.fusion-redesign .hero-photo img {
+  position: static; width: 100%; height: auto; min-height: 0; aspect-ratio: 16/10;
+  border-radius: 0; object-fit: cover; object-position: center;
+}
+body.fusion-redesign .hero-photo figcaption {
+  padding: .55rem .9rem; position: static; background: rgba(7,23,40,.96); color: #d4e0e9;
+  text-align: right; font-size: .75rem; margin: 0;
+}
+
+/* Shared surfaces — rounded, warm, intentionally subtle rather than flashy. */
+body.fusion-redesign :is(.section .grid .tile, .catalogue-card, .studio-grid a, .planner-result, .decision-sheet, .prep-card, .reorder-prep,
+#packages .kit, #packages .kit-custom, #artwork .art-option) {
+  border-radius: var(--lux-radius);
+  border-color: var(--lux-line);
+  box-shadow: var(--lux-shadow);
+  transition: background-color var(--lux-transition), border-color var(--lux-transition), box-shadow var(--lux-transition), transform var(--lux-transition);
+}
+body.fusion-redesign :is(.section .grid, .catalogue-grid, .studio-grid, .kit-grid, .art-options, .print-prep) { gap: clamp(1rem, 2.2vw, 1.65rem); }
+body.fusion-redesign :is(.section .grid .tile, .studio-grid a, .planner-result, .decision-sheet, .reorder-prep) { padding: clamp(1.25rem, 2.6vw, 2.25rem); }
+body.fusion-redesign .studio-grid { border: 0; margin-top: 2.1rem; }
+body.fusion-redesign .studio-grid a { border: 1px solid var(--lux-line); background: #fff; gap: .65rem; }
+body.fusion-redesign .studio-grid a p { margin: 0 0 1rem; }
+body.fusion-redesign .studio-grid a b { margin-top: auto; }
+body.fusion-redesign .catalogue-art {
+  background: radial-gradient(ellipse at 40% 20%, #fff, var(--paper) 48%, #e9dfcb);
+  border-radius: 0 !important;
+  border-bottom: 1px solid rgba(197,160,89,.22);
+  min-height: 158px;
+}
+body.fusion-redesign .catalogue-copy { padding: clamp(1.1rem, 1.7vw, 1.45rem); }
+body.fusion-redesign .catalogue-copy strong { font-weight: 600; }
+body.fusion-redesign .catalogue-link { color: #795722; font-weight: 600; }
+body.fusion-redesign .fusion-story { background: linear-gradient(160deg,#fff,var(--paper)); }
+body.fusion-redesign .fusion-story ol { gap: clamp(1rem, 2.2vw, 1.65rem); }
+body.fusion-redesign .fusion-story li {
+  border: 1px solid var(--lux-line); border-top: 1px solid var(--lux-gold-line);
+  padding: clamp(1.25rem, 2.6vw, 2.25rem); background: #fff;
+  border-radius: var(--lux-radius); box-shadow: var(--lux-shadow);
+}
+body.fusion-redesign .fusion-outcome {
+  border: 1px solid var(--lux-gold-line); border-radius: var(--lux-radius);
+  background: rgba(197,160,89,.08); padding: clamp(1.2rem, 2.5vw, 2rem);
+  margin-top: 1.5rem;
+}
+body.fusion-redesign #packages .kit-featured { border-color: var(--lux-gold-line); }
+body.fusion-redesign #packages .kit-action { border-radius: 999px; }
+body.fusion-redesign .print-flow .flow-icon { border-color: var(--lux-gold-line); box-shadow: 0 0 0 6px rgba(197,160,89,.09); }
+body.fusion-redesign .prep-visual { border-color: var(--lux-gold-line); }
+body.fusion-redesign .product-details summary { padding: .8rem 0; }
+body.fusion-redesign .f3-feature { background: radial-gradient(ellipse at 90% 10%, #244762, var(--deep) 70%); }
+body.fusion-redesign .f3-links a { transition: color var(--lux-transition), border-color var(--lux-transition); }
+body.fusion-redesign :is(.section .grid .tile, .catalogue-card):focus-within {
+  transform: none; background: #f2f6f9; border-color: #8198ad; box-shadow: var(--lux-shadow);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.fusion-redesign :is(.section .grid .tile, .catalogue-card, .studio-grid a, #packages .kit):hover {
+    transform: translateY(-3px); border-color: var(--lux-gold-line); box-shadow: var(--lux-hover-shadow);
+  }
+  body.fusion-redesign :is(.section .grid .tile, .catalogue-card):hover { background: #f2f6f9; }
+}
+
+/* Rounded actions and calm, accessible form treatment. */
+body.fusion-redesign :is(.btn, .hero .btn, .contact button, .reorder-prep button, .kit-action, .studio-quote) {
+  border-radius: 999px; min-height: 48px; font-weight: 600;
+  transition: background-color var(--lux-transition), color var(--lux-transition), border-color var(--lux-transition), box-shadow var(--lux-transition), transform var(--lux-transition);
+}
+body.fusion-redesign .btn:not(.outline) {
+  background: var(--gold); border-color: var(--gold); color: var(--deep);
+  box-shadow: 0 5px 18px rgba(7,23,40,.11);
+}
+body.fusion-redesign .btn:not(.outline):hover { background: #e1c68f; border-color: #e1c68f; }
+body.fusion-redesign .hero .btn.outline { color: #fff; border-color: rgba(225,198,143,.65); background: transparent; }
+body.fusion-redesign .hero .btn.outline:hover { background: rgba(197,160,89,.12); }
+body.fusion-redesign .contact { background: radial-gradient(ellipse at 95% 0%, #234660, var(--deep) 70%); }
+/* Preserve text contrast when a dark feature tile becomes a light hover surface. */
+body.fusion-redesign .section .grid .tile:is(:hover,:focus-within) { color: var(--ink); }
+body.fusion-redesign .section .grid .tile:is(:hover,:focus-within) :is(.num,.service-illustration) { color: #795722; }
+body.fusion-redesign .contact form {
+  border-radius: calc(var(--lux-radius) + 4px);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: rgba(255,255,255,.065); border-color: rgba(225,198,143,.24);
+  box-shadow: 0 22px 65px rgba(7,23,40,.25);
+}
+body.fusion-redesign :is(.contact, .planner, .reorder-prep) :is(input:not([type=checkbox]):not([type=radio]), textarea, select) {
+  border-radius: var(--lux-small-radius); min-width: 0;
+  border-color: #9ca9b2; font-size: 1rem; min-height: 48px; padding: .8rem 1rem;
+  transition: border-color var(--lux-transition), box-shadow var(--lux-transition);
+}
+body.fusion-redesign :is(.contact, .planner, .reorder-prep) :is(input, textarea, select):focus { border-color: #b38a44; box-shadow: 0 0 0 3px rgba(197,160,89,.2); }
+body.fusion-redesign :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #92713a; outline-offset: 3px; }
+body.fusion-redesign :is(header, .hero, .contact, .f3-feature, footer) :is(a, button, input, select, textarea):focus-visible { outline-color: #e1c68f; }
+body.fusion-redesign footer { background: var(--deep); border-top-color: var(--lux-gold-line); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+body.fusion-redesign footer a { transition: color var(--lux-transition); }
+body.fusion-redesign footer a:hover { color: #e1c68f; }
+
+@media (max-width: 1180px) {
+  html:has(body.fusion-redesign) { scroll-padding-top: 12px; }
+  body.fusion-redesign header { position: relative; }
+}
+@media (max-width: 850px) {
+  body.fusion-redesign header nav { width: 100%; gap: .5rem 1rem; }
+  body.fusion-redesign .hero > .wrap { grid-template-columns: 1fr; gap: 1.75rem; }
+  body.fusion-redesign .hero h1 { max-width: 22ch; }
+  body.fusion-redesign .hero-photo img { aspect-ratio: 16/10; }
+  body.fusion-redesign .studio-grid { grid-template-columns: 1fr; }
+  body.fusion-redesign .studio-grid a { border: 1px solid var(--lux-line); }
+}
+@media (max-width: 540px) {
+  :root { --lux-radius: 18px; --lux-small-radius: 12px; }
+  body.fusion-redesign header .brand { min-width: 0; }
+  body.fusion-redesign header nav { gap: .35rem .85rem; }
+  body.fusion-redesign header nav a { font-size: .82rem; min-height: 36px; display: inline-flex; align-items: center; }
+  body.fusion-redesign .hero h1 { font-size: clamp(2rem, 8.8vw, 2.8rem) !important; }
+  body.fusion-redesign .hero .actions { display: grid; grid-template-columns: 1fr; }
+  body.fusion-redesign .hero .actions a { width: 100%; }
+  body.fusion-redesign .catalogue-art { min-height: 125px; }
+  body.fusion-redesign .fusion-outcome .btn { width: 100%; }
+  body.fusion-redesign .contact form { padding: 1.1rem; }
+  body.fusion-redesign .reorder-prep { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.fusion-redesign) { scroll-behavior: auto; }
+  body.fusion-redesign *, body.fusion-redesign *::before, body.fusion-redesign *::after { transition: none !important; animation: none !important; }
+  body.fusion-redesign :is(.btn, .tile, .catalogue-card, .studio-grid a, .kit):hover { transform: none !important; }
+}

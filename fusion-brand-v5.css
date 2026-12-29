@@ -1,0 +1,36 @@
+body.fusion-redesign header .brand small{white-space:normal;letter-spacing:0;font-size:13px}
+body.fusion-redesign .hero{position:relative;isolation:isolate;padding:0!important;background:#071728}
+body.fusion-redesign .hero>.wrap{position:static;width:100%;max-width:none;display:block;padding:0;margin:0}
+body.fusion-redesign .hero>.wrap>div:first-child{position:relative;z-index:1;padding:clamp(3rem,5vw,6rem) 0;margin-left:max(5%,(100% - 1440px)/2);width:min(52%,760px)}
+body.fusion-redesign .hero .hero-photo{position:absolute;inset:0;margin:0;width:100%;height:100%!important;border:0;border-radius:0;box-shadow:none;z-index:0}
+body.fusion-redesign .hero .hero-photo img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:65% 48%}
+body.fusion-redesign .hero .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071728 0%,rgba(7,23,40,.95) 27%,rgba(7,23,40,.78) 51%,rgba(7,23,40,.12) 78%)}
+body.fusion-redesign .hero .hero-photo figcaption{position:absolute;inset:auto 1rem 1rem auto;z-index:1;border-radius:1rem;background:#071728bb;color:white}
+body.fusion-redesign .hero h1{font-size:clamp(3rem,5.25vw,5.6rem)!important;line-height:1.04;max-width:16ch;text-wrap:balance}
+body.fusion-redesign .hero h1 em{color:#f5d79a}
+body.fusion-redesign .hero p.hero-lead{color:#f1f6fb!important;max-width:54ch}
+body.fusion-redesign .hero .returning a{color:#f5deac}
+body.fusion-redesign .hero .btn.outline{background:#071728aa;color:white}
+@media(max-width:850px){
+body.fusion-redesign .hero>.wrap>div:first-child{margin:0;width:auto;padding:2.25rem 5% 1.5rem}
+body.fusion-redesign .hero h1{font-size:clamp(2.25rem,9.7vw,3.6rem)!important}
+body.fusion-redesign .hero .hero-photo{position:relative;height:auto!important;aspect-ratio:16/9}
+body.fusion-redesign .hero .hero-photo:after{background:linear-gradient(#071728,transparent 25%)}
+body.fusion-redesign header .brand small{font-size:clamp(10px,3.15vw,13px)}
+}
+body.fusion-redesign .hero .hero-photo img{object-position:65% 28%}
+body.fusion-redesign .hero .hero-photo{transform:none!important}
+body.fusion-redesign .hero .hero-photo img{transform:none!important}
+.fusion-tools{padding:clamp(2rem,5vw,5rem) 0;background:#f8f6f0;color:#10283d}
+.fusion-tools h2{font-size:clamp(1.8rem,3.5vw,3.35rem);letter-spacing:-.045em;line-height:1.14}
+.fusion-tools .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;margin-top:1.4rem}
+.reading a,.estimate{background:white;color:#10283d;border:1px solid #dedbd3;border-radius:20px;padding:1.6rem;text-decoration:none;line-height:1.6}
+.reading a strong{display:block;font-size:1.35rem;margin-bottom:.8rem}
+.reading a:hover{border-color:#986c2e}
+.estimate{margin-top:1.6rem}
+.estimate select,.estimate button,.repeat-tools button{font:inherit;padding:.8rem;border:1px solid #94723a;border-radius:12px;max-width:100%;margin:.4rem .4rem .4rem 0;color:#10283d;background:#fff;cursor:pointer}
+.estimate output{display:block;font-size:1.7rem;font-weight:700}
+.repeat-tools{margin:1.5rem 0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.reading a{transition:transform .2s ease}.reading a:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){html:has(body.fusion-redesign){scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:851px){body.fusion-redesign .hero>.wrap{display:flex;min-height:clamp(540px,43vw,720px)!important;align-items:center}body.fusion-redesign .hero .hero-photo img{object-position:center 20%}}
